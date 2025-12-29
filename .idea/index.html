@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Title</title>
+</head>
+<body>
+<script>
+    class Mobile {
+        constructor(name) {
+            this.name = name;
+            this.battery = 100;
+            this.draft = "";
+            this.inbox = [];
+            this.sent = [];
+            this.isOn = true;
+        }
+
+        checkStatus() {
+            return this.isOn;
+        }
+
+        togglePower() {
+            this.isOn = !this.isOn;
+        }
+
+        chargeBattery() {
+            if (this.battery < 100) {
+                this.battery++;
+            }
+        }
+
+        writeMessage(content) {
+            if (!this.isOn || this.battery <= 0) return;
+            this.draft = content;
+            this.battery--;
+        }
+
+        receiveMessage(senderName, content) {
+            if (!this.isOn || this.battery <= 0) return;
+            this.inbox.push({ from: senderName, msg: content });
+            this.battery--;
+        }
+
+        sendMessage(receiver) {
+            if (!this.isOn || this.battery <= 0) return;
+            receiver.receiveMessage(this.name, this.draft);
+            this.sent.push(this.draft);
+            this.draft = "";
+            this.battery--;
+        }
+
+        viewInbox() {
+            if (!this.isOn || this.battery <= 0) return;
+            this.battery--;
+            this.inbox.forEach((mail, index) => {
+                console.log(`${index + 1}. Từ: ${mail.from} - Nội dung: ${mail.msg}`);
+            });
+        }
+
+        viewSentStorage() {
+            if (!this.isOn || this.battery <= 0) return;
+            this.battery--;
+            this.sent.forEach((msg, index) => {
+                console.log(`${index + 1}. Nội dung: ${msg}`);
+            });
+        }
+    }
+
+    // Chạy thử
+    let nokia = new Mobile("Nokia");
+    let iphone = new Mobile("iPhone");
+
+    nokia.writeMessage("Chào iPhone!");
+    nokia.sendMessage(iphone);
+    iphone.viewInbox();
+</script>
+</body>
+</html>
